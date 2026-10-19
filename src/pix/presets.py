@@ -1,0 +1,67 @@
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True, slots=True)
+class PhotoPreset:
+    size: tuple[int, int] | None
+    fit: bool
+    gray_levels: int
+    contrast: float
+    brightness: float = 1.0
+    gamma: float = 1.0
+    sharpen: float = 0.0
+    blur: float = 0.0
+    texture_strength: float = 0.0
+    pixelate_scale: float = 1.0
+    tint_black: tuple[int, int, int] | None = None
+    tint_white: tuple[int, int, int] | None = None
+    dither: bool = True
+
+
+CARD_PRESET = PhotoPreset(
+    size=(420, 560),
+    fit=True,
+    gray_levels=5,
+    contrast=0.98,
+    brightness=1.16,
+    gamma=0.9,
+    sharpen=0.12,
+    blur=0.16,
+    texture_strength=0.02,
+    pixelate_scale=0.26,
+    tint_black=(18, 24, 18),
+    tint_white=(213, 224, 210),
+    dither=False,
+)
+
+README_SHOWCASE_PRESET = PhotoPreset(
+    size=(840, 560),
+    fit=False,
+    gray_levels=7,
+    contrast=1.0,
+    brightness=1.06,
+    gamma=0.98,
+    blur=0.18,
+    sharpen=0.15,
+    texture_strength=0.01,
+    dither=False,
+)
+
+PRINTABLE_CARD_PRESET = PhotoPreset(
+    size=(420, 560),
+    fit=True,
+    gray_levels=8,
+    contrast=1.08,
+    brightness=1.0,
+    gamma=0.98,
+    sharpen=0.7,
+    texture_strength=0.03,
+    dither=True,
+)
+
+# Original names are kept only to make output comparisons straightforward.
+PHOTO_PRESETS = {
+    "member_card": CARD_PRESET,
+    "readme_showcase": README_SHOWCASE_PRESET,
+    "printable_card": PRINTABLE_CARD_PRESET,
+}

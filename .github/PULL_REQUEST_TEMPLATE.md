@@ -8,9 +8,7 @@
 
 ## Testing
 
-- [ ] `ruff check .` passes
-- [ ] `mypy src` passes
-- [ ] `pytest tests --cov=src` passes
+- [ ] `poetry run pytest` passes
 - [ ] Tested manually (describe what you checked)
 
 ## Notes
