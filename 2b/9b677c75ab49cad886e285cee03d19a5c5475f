@@ -1,0 +1,77 @@
+src/pix/__init__.py
+  s_56c634b650631e::t_ca8a52a90c4b8d 1-18
+pyproject.toml
+  s_56c634b650631e::t_ca8a52a90c4b8d 2,4,8,12-13
+.github/workflows/quality_tests.yml
+  s_56c634b650631e::t_8a2f055005d972 1,9-10,12-14,21,29-30
+tests/test_converter.py
+  s_56c634b650631e::t_ca8a52a90c4b8d 1-18,20-24,26,28-39
+  s_56c634b650631e::t_5881512cf61795 19,25,27
+src/pix/presets.py
+  s_56c634b650631e::t_ca8a52a90c4b8d 1-67
+src/pix/converter.py
+  s_56c634b650631e::t_ca8a52a90c4b8d 1-116
+README.md
+  s_56c634b650631e::t_08d10974336720 1,3,5,7,13,15-16,18,21,23,26,29,31
+.github/PULL_REQUEST_TEMPLATE.md
+  s_56c634b650631e::t_8a2f055005d972 11
+CONTRIBUTING.md
+  s_56c634b650631e::t_8a2f055005d972 3,14,17,22,28
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "0.0.63",
+  "base_commit_sha": "2b9b677c75ab49cad886e285cee03d19a5c5475f",
+  "prompts": {},
+  "sessions": {
+    "s_56c634b650631e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1552a-0376-7a52-99ee-dfe0511b1e98",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "Katrin Torsunova <to.katrin.t@gmail.com>",
+      "usage": [
+        {
+          "model": "gpt-5.6-sol",
+          "input_tokens": 48447,
+          "output_tokens": 13728,
+          "cache_read_tokens": 1117440,
+          "cache_write_5m_tokens": 0,
+          "cache_write_1h_tokens": 0,
+          "assistant_messages": 30,
+          "turns": 2,
+          "ai_wall_ms": 165604,
+          "first_ts": "2026-10-19T17:16:28.265Z",
+          "last_ts": "2026-10-19T17:20:20.564Z",
+          "session_total_output_tokens": 13728
+        }
+      ],
+      "tools": [
+        {
+          "tool": "exec",
+          "model": "gpt-5.6-sol",
+          "calls": 29,
+          "result_chars": 68370,
+          "result_input_tokens": 37411,
+          "result_cache_write_5m_tokens": 0,
+          "result_cache_write_1h_tokens": 0,
+          "call_output_tokens": 13688
+        },
+        {
+          "tool": "wait",
+          "model": "gpt-5.6-sol",
+          "calls": 1,
+          "result_chars": 217,
+          "result_input_tokens": 237,
+          "result_cache_write_5m_tokens": 0,
+          "result_cache_write_1h_tokens": 0,
+          "call_output_tokens": 40
+        }
+      ],
+      "context_at_start_tokens": 22831,
+      "accepted_lines": 273,
+      "overridden_lines": 0
+    }
+  }
+}
