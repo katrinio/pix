@@ -1,4 +1,4 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 
 @dataclass(frozen=True, slots=True)
@@ -72,10 +72,13 @@ LILAC_PIXEL_PRESET = PhotoPreset(
     dither=False,
 )
 
+LILAC_CHUNKY_PRESET = replace(LILAC_PIXEL_PRESET, pixelate_scale=0.04)
+
 # Original names are kept only to make output comparisons straightforward.
 PHOTO_PRESETS = {
     "member_card": CARD_PRESET,
     "readme_showcase": README_SHOWCASE_PRESET,
     "printable_card": PRINTABLE_CARD_PRESET,
     "lilac_pixel": LILAC_PIXEL_PRESET,
+    "lilac_chunky": LILAC_CHUNKY_PRESET,
 }
