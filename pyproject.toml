@@ -8,6 +8,9 @@ packages = [
     { include = "pix", from = "src" },
 ]
 
+[tool.poetry.scripts]
+pix = "pix.cli:main"
+
 [tool.poetry.dependencies]
 python = ">=3.13,<4.0"
 pillow = ">=11.0,<13.0"
