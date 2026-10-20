@@ -29,6 +29,15 @@ pix ~/timelapse/archive \
   --skip-existing
 ```
 
+Чтобы обработать одну фотографию всеми доступными пресетами и собрать контактный лист:
+
+```bash
+pix compare samples/original.jpg --output samples/comparison
+```
+
+Команда сохраняет копию оригинала, отдельный JPG для каждого пресета и общий
+`comparison.jpg` с подписанными миниатюрами.
+
 ## Тесты
 
 ```bash

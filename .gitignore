@@ -209,6 +209,9 @@ tempCodeRunnerFile.py
 # PyPI configuration file
 .pypirc
 
+# Generated preset comparisons
+/samples/comparison/
+
 # Marimo
 marimo/_static/
 marimo/_lsp/
