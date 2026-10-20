@@ -53,22 +53,27 @@ def _process_directory(source: Path, output: Path, preset: str, skip_existing: b
         raise ValueError(f"output path is not a directory: {output}")
 
     output.mkdir(parents=True, exist_ok=True)
-    processed = skipped = failed = 0
-    for input_file in sorted(
+    input_files = sorted(
         path for path in source.iterdir() if path.is_file() and path.suffix.lower() == ".jpg"
-    ):
+    )
+    total = len(input_files)
+    processed = skipped = failed = 0
+    for completed, input_file in enumerate(input_files, start=1):
         output_file = output / input_file.name
         if skip_existing and output_file.exists():
             skipped += 1
-            continue
-        try:
-            process_photo_file(input_file, output_file, preset=PHOTO_PRESETS[preset])
-            processed += 1
-        except Exception as error:
-            failed += 1
-            print(f"Failed to process {input_file}: {error}", file=sys.stderr)
+        else:
+            try:
+                process_photo_file(input_file, output_file, preset=PHOTO_PRESETS[preset])
+                processed += 1
+            except Exception as error:
+                failed += 1
+                print(f"Failed to process {input_file}: {error}", file=sys.stderr)
+        print(f"\rОбработано: {completed}/{total} ({completed * 100 // total}%)", end="", flush=True)
 
-    print(f"Processed: {processed}, skipped: {skipped}, failed: {failed}")
+    if total:
+        print()
+    print(f"Готово!\nОбработано: {processed}\nПропущено: {skipped}\nОшибок: {failed}")
     return int(failed > 0)
 
 

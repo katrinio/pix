@@ -62,7 +62,10 @@ def test_cli_skips_existing_batch_files(
     assert result == 0
     assert processed == ["b.JPG"]
     assert (output / "a.jpg").read_text() == "existing"
-    assert "Processed: 1, skipped: 1, failed: 0" in capsys.readouterr().out
+    assert capsys.readouterr().out == (
+        "\rОбработано: 1/2 (50%)\rОбработано: 2/2 (100%)\n"
+        "Готово!\nОбработано: 1\nПропущено: 1\nОшибок: 0\n"
+    )
 
 
 def test_cli_continues_after_batch_error(
@@ -88,7 +91,10 @@ def test_cli_continues_after_batch_error(
     assert result == 1
     assert processed == ["a.jpg", "b.jpg"]
     assert "Failed to process" in captured.err
-    assert "Processed: 1, skipped: 0, failed: 1" in captured.out
+    assert captured.out == (
+        "\rОбработано: 1/2 (50%)\rОбработано: 2/2 (100%)\n"
+        "Готово!\nОбработано: 1\nПропущено: 0\nОшибок: 1\n"
+    )
 
 
 def test_cli_refuses_same_input_and_output_directory(
