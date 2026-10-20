@@ -59,9 +59,23 @@ PRINTABLE_CARD_PRESET = PhotoPreset(
     dither=True,
 )
 
+LILAC_PIXEL_PRESET = PhotoPreset(
+    size=None,
+    fit=False,
+    gray_levels=5,
+    contrast=1.12,
+    brightness=0.96,
+    gamma=1.04,
+    pixelate_scale=0.1,
+    tint_black=(24, 10, 48),
+    tint_white=(225, 190, 245),
+    dither=False,
+)
+
 # Original names are kept only to make output comparisons straightforward.
 PHOTO_PRESETS = {
     "member_card": CARD_PRESET,
     "readme_showcase": README_SHOWCASE_PRESET,
     "printable_card": PRINTABLE_CARD_PRESET,
+    "lilac_pixel": LILAC_PIXEL_PRESET,
 }

@@ -20,6 +20,15 @@ process_photo_file("photo.jpg", "result.jpg", preset=CARD_PRESET)
 
 Для обработки уже открытого `PIL.Image.Image` используйте `process_photo(image, preset=...)`.
 
+Для пакетной обработки в ретро-пиксельной сиреневой палитре:
+
+```bash
+pix ~/timelapse/archive \
+  --preset lilac_pixel \
+  --output ~/timelapse/processed_lilac \
+  --skip-existing
+```
+
 ## Тесты
 
 ```bash

@@ -2,7 +2,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from pix import CARD_PRESET, PhotoPreset, process_photo, process_photo_file
+from pix import CARD_PRESET, LILAC_PIXEL_PRESET, PhotoPreset, process_photo, process_photo_file
 
 
 def _gradient(size: tuple[int, int]) -> Image.Image:
@@ -37,3 +37,15 @@ def test_process_photo_file_saves_result(tmp_path: Path) -> None:
     with Image.open(destination) as processed:
         assert processed.size == CARD_PRESET.size
         assert processed.mode == "RGB"
+
+
+def test_lilac_pixel_preset_is_deterministic_and_uses_five_colors() -> None:
+    source = _gradient((100, 60))
+
+    first = process_photo(source, preset=LILAC_PIXEL_PRESET)
+    second = process_photo(source, preset=LILAC_PIXEL_PRESET)
+
+    assert first.size == source.size
+    assert first.tobytes() == second.tobytes()
+    assert len(first.getcolors(maxcolors=256) or []) == 5
+    assert LILAC_PIXEL_PRESET.pixelate_scale < CARD_PRESET.pixelate_scale
