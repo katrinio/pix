@@ -3,7 +3,6 @@ from pathlib import Path
 from PIL import Image
 
 from pix import (
-    CARD_PRESET,
     LILAC_CHUNKY_PRESET,
     LILAC_PIXEL_PRESET,
     PhotoPreset,
@@ -39,10 +38,10 @@ def test_process_photo_file_saves_result(tmp_path: Path) -> None:
     destination = tmp_path / "result" / "processed.png"
     _gradient((20, 10)).save(source)
 
-    process_photo_file(source, destination, preset=CARD_PRESET)
+    process_photo_file(source, destination, preset=LILAC_PIXEL_PRESET)
 
     with Image.open(destination) as processed:
-        assert processed.size == CARD_PRESET.size
+        assert processed.size == (20, 10)
         assert processed.mode == "RGB"
 
 
@@ -55,7 +54,6 @@ def test_lilac_pixel_preset_is_deterministic_and_uses_five_colors() -> None:
     assert first.size == source.size
     assert first.tobytes() == second.tobytes()
     assert len(first.getcolors(maxcolors=256) or []) == 5
-    assert LILAC_PIXEL_PRESET.pixelate_scale < CARD_PRESET.pixelate_scale
 
 
 def test_lilac_chunky_preserves_size_palette_and_determinism() -> None:

@@ -17,23 +17,6 @@ class PhotoPreset:
     tint_white: tuple[int, int, int] | None = None
     dither: bool = True
 
-
-CARD_PRESET = PhotoPreset(
-    size=(420, 560),
-    fit=True,
-    gray_levels=5,
-    contrast=0.98,
-    brightness=1.16,
-    gamma=0.9,
-    sharpen=0.12,
-    blur=0.16,
-    texture_strength=0.02,
-    pixelate_scale=0.26,
-    tint_black=(18, 24, 18),
-    tint_white=(213, 224, 210),
-    dither=False,
-)
-
 README_SHOWCASE_PRESET = PhotoPreset(
     size=(840, 560),
     fit=False,
@@ -76,7 +59,6 @@ LILAC_CHUNKY_PRESET = replace(LILAC_PIXEL_PRESET, pixelate_scale=0.06)
 
 # Original names are kept only to make output comparisons straightforward.
 PHOTO_PRESETS = {
-    "member_card": CARD_PRESET,
     "readme_showcase": README_SHOWCASE_PRESET,
     "printable_card": PRINTABLE_CARD_PRESET,
     "lilac_pixel": LILAC_PIXEL_PRESET,

@@ -19,7 +19,7 @@ def test_cli_processes_single_file_without_changing_source(tmp_path: Path) -> No
     original = source.read_bytes()
 
     result = cli.main(
-        [str(source), "--preset", "member_card", "--output", str(output)]
+        [str(source), "--preset", "lilac_pixel", "--output", str(output)]
     )
 
     assert result == 0
@@ -33,7 +33,7 @@ def test_cli_refuses_to_overwrite_source(tmp_path: Path, capsys: pytest.CaptureF
     original = source.read_bytes()
 
     with pytest.raises(SystemExit) as error:
-        cli.main([str(source), "--preset", "member_card", "--output", str(source)])
+        cli.main([str(source), "--preset", "lilac_pixel", "--output", str(source)])
 
     assert error.value.code == 2
     assert source.read_bytes() == original
@@ -58,7 +58,7 @@ def test_cli_skips_existing_batch_files(
     )
 
     result = cli.main(
-        [str(source), "--preset", "member_card", "--output", str(output), "--skip-existing"]
+        [str(source), "--preset", "lilac_pixel", "--output", str(output), "--skip-existing"]
     )
 
     assert result == 0
@@ -87,7 +87,7 @@ def test_cli_continues_after_batch_error(
 
     monkeypatch.setattr(cli, "process_photo_file", process)
 
-    result = cli.main([str(source), "--preset", "member_card", "--output", str(output)])
+    result = cli.main([str(source), "--preset", "lilac_pixel", "--output", str(output)])
 
     captured = capsys.readouterr()
     assert result == 1
@@ -103,7 +103,7 @@ def test_cli_refuses_same_input_and_output_directory(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     with pytest.raises(SystemExit) as error:
-        cli.main([str(tmp_path), "--preset", "member_card", "--output", str(tmp_path)])
+        cli.main([str(tmp_path), "--preset", "lilac_pixel", "--output", str(tmp_path)])
 
     assert error.value.code == 2
     assert "input and output directories must be different" in capsys.readouterr().err
