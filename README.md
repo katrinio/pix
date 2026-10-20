@@ -13,9 +13,9 @@ poetry install
 ## Пример
 
 ```python
-from pix import CARD_PRESET, process_photo_file
+from pix import LILAC_PIXEL_PRESET, process_photo_file
 
-process_photo_file("photo.jpg", "result.jpg", preset=CARD_PRESET)
+process_photo_file("photo.jpg", "result.jpg", preset=LILAC_PIXEL_PRESET)
 ```
 
 Для обработки уже открытого `PIL.Image.Image` используйте `process_photo(image, preset=...)`.

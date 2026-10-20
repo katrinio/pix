@@ -18,7 +18,7 @@ class PhotoPreset:
     dither: bool = True
 
 
-CARD_PRESET = PhotoPreset(
+MEMBER_CARD_PRESET = PhotoPreset(
     size=(420, 560),
     fit=True,
     gray_levels=5,
@@ -47,18 +47,6 @@ README_SHOWCASE_PRESET = PhotoPreset(
     dither=False,
 )
 
-PRINTABLE_CARD_PRESET = PhotoPreset(
-    size=(420, 560),
-    fit=True,
-    gray_levels=8,
-    contrast=1.08,
-    brightness=1.0,
-    gamma=0.98,
-    sharpen=0.7,
-    texture_strength=0.03,
-    dither=True,
-)
-
 LILAC_PIXEL_PRESET = PhotoPreset(
     size=None,
     fit=False,
@@ -76,9 +64,8 @@ LILAC_CHUNKY_PRESET = replace(LILAC_PIXEL_PRESET, pixelate_scale=0.06)
 
 # Original names are kept only to make output comparisons straightforward.
 PHOTO_PRESETS = {
-    "member_card": CARD_PRESET,
+    "member_card": MEMBER_CARD_PRESET,
     "readme_showcase": README_SHOWCASE_PRESET,
-    "printable_card": PRINTABLE_CARD_PRESET,
     "lilac_pixel": LILAC_PIXEL_PRESET,
     "lilac_chunky": LILAC_CHUNKY_PRESET,
 }
