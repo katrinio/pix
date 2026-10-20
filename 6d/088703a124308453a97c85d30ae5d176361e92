@@ -1,0 +1,51 @@
+src/pix/presets.py
+  s_7b141dcdd39230::t_81ccbcf857a7c1 75
+tests/test_converter.py
+  s_7b141dcdd39230::t_81ccbcf857a7c1 73-74
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "0.0.63",
+  "base_commit_sha": "6d088703a124308453a97c85d30ae5d176361e92",
+  "prompts": {},
+  "sessions": {
+    "s_7b141dcdd39230": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a159b3-7f17-7633-afbf-4837d85b68e1",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "Katrin Torsunova <to.katrin.t@gmail.com>",
+      "usage": [
+        {
+          "model": "gpt-5.6-sol",
+          "input_tokens": 6856,
+          "output_tokens": 1937,
+          "cache_read_tokens": 621696,
+          "cache_write_5m_tokens": 0,
+          "cache_write_1h_tokens": 0,
+          "assistant_messages": 9,
+          "turns": 3,
+          "ai_wall_ms": 44332,
+          "first_ts": "2026-10-20T17:43:38.636Z",
+          "last_ts": "2026-10-20T17:54:06.914Z",
+          "session_total_output_tokens": 24963
+        }
+      ],
+      "tools": [
+        {
+          "tool": "exec",
+          "model": "gpt-5.6-sol",
+          "calls": 6,
+          "result_chars": 3681,
+          "result_input_tokens": 5070,
+          "result_cache_write_5m_tokens": 0,
+          "result_cache_write_1h_tokens": 0,
+          "call_output_tokens": 1293
+        }
+      ],
+      "accepted_lines": 3,
+      "overridden_lines": 0
+    }
+  }
+}
