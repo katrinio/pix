@@ -72,7 +72,7 @@ LILAC_PIXEL_PRESET = PhotoPreset(
     dither=False,
 )
 
-LILAC_CHUNKY_PRESET = replace(LILAC_PIXEL_PRESET, pixelate_scale=0.04)
+LILAC_CHUNKY_PRESET = replace(LILAC_PIXEL_PRESET, pixelate_scale=0.06)
 
 # Original names are kept only to make output comparisons straightforward.
 PHOTO_PRESETS = {

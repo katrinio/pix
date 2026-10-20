@@ -70,4 +70,5 @@ def test_lilac_chunky_preserves_size_palette_and_determinism() -> None:
     assert LILAC_CHUNKY_PRESET.tint_black == LILAC_PIXEL_PRESET.tint_black
     assert LILAC_CHUNKY_PRESET.tint_white == LILAC_PIXEL_PRESET.tint_white
     assert LILAC_CHUNKY_PRESET.gray_levels == LILAC_PIXEL_PRESET.gray_levels
-    assert LILAC_CHUNKY_PRESET.pixelate_scale == LILAC_PIXEL_PRESET.pixelate_scale / 2.5
+    assert LILAC_CHUNKY_PRESET.pixelate_scale == 0.06
+    assert LILAC_CHUNKY_PRESET.pixelate_scale < LILAC_PIXEL_PRESET.pixelate_scale
