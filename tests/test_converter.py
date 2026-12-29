@@ -3,7 +3,6 @@ from pathlib import Path
 from PIL import Image
 
 from pix import (
-    MEMBER_CARD_PRESET,
     LILAC_CHUNKY_PRESET,
     LILAC_PIXEL_PRESET,
     PhotoPreset,

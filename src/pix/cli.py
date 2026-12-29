@@ -28,9 +28,7 @@ def _parser() -> argparse.ArgumentParser:
 
 
 def _compare_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(
-        prog="pix compare", description="Process one JPG with every PIX preset."
-    )
+    parser = argparse.ArgumentParser(prog="pix compare", description="Process one JPG with every PIX preset.")
     parser.add_argument("input", type=Path, help="source JPG file")
     parser.add_argument("--output", required=True, type=Path, help="output directory")
     return parser
@@ -69,9 +67,7 @@ def _process_directory(source: Path, output: Path, preset: str, skip_existing: b
         raise ValueError(f"output path is not a directory: {output}")
 
     output.mkdir(parents=True, exist_ok=True)
-    input_files = sorted(
-        path for path in source.iterdir() if path.is_file() and path.suffix.lower() == ".jpg"
-    )
+    input_files = sorted(path for path in source.iterdir() if path.is_file() and path.suffix.lower() == ".jpg")
     total = len(input_files)
     processed = skipped = failed = 0
     for completed, input_file in enumerate(input_files, start=1):
@@ -129,10 +125,7 @@ def _compare(source: Path, output: Path) -> int:
         raise ValueError(f"output path is not a directory: {output}")
 
     original_output = output / "00_original.jpg"
-    preset_outputs = [
-        (name, output / f"{index:02d}_{name}.jpg")
-        for index, name in enumerate(PHOTO_PRESETS, start=1)
-    ]
+    preset_outputs = [(name, output / f"{index:02d}_{name}.jpg") for index, name in enumerate(PHOTO_PRESETS, start=1)]
     contact_sheet = output / "comparison.jpg"
     for destination in [original_output, *(path for _, path in preset_outputs), contact_sheet]:
         if _same_path(source, destination):
