@@ -18,9 +18,7 @@ def test_cli_processes_single_file_without_changing_source(tmp_path: Path) -> No
     _jpg(source)
     original = source.read_bytes()
 
-    result = cli.main(
-        [str(source), "--preset", "lilac_pixel", "--output", str(output)]
-    )
+    result = cli.main([str(source), "--preset", "lilac_pixel", "--output", str(output)])
 
     assert result == 0
     assert output.is_file()
@@ -57,16 +55,13 @@ def test_cli_skips_existing_batch_files(
         lambda input_path, output_path, **_: processed.append(Path(input_path).name),
     )
 
-    result = cli.main(
-        [str(source), "--preset", "lilac_pixel", "--output", str(output), "--skip-existing"]
-    )
+    result = cli.main([str(source), "--preset", "lilac_pixel", "--output", str(output), "--skip-existing"])
 
     assert result == 0
     assert processed == ["b.JPG"]
     assert (output / "a.jpg").read_text() == "existing"
     assert capsys.readouterr().out == (
-        "\rОбработано: 1/2 (50%)\rОбработано: 2/2 (100%)\n"
-        "Готово!\nОбработано: 1\nПропущено: 1\nОшибок: 0\n"
+        "\rОбработано: 1/2 (50%)\rОбработано: 2/2 (100%)\nГотово!\nОбработано: 1\nПропущено: 1\nОшибок: 0\n"
     )
 
 
@@ -94,14 +89,11 @@ def test_cli_continues_after_batch_error(
     assert processed == ["a.jpg", "b.jpg"]
     assert "Failed to process" in captured.err
     assert captured.out == (
-        "\rОбработано: 1/2 (50%)\rОбработано: 2/2 (100%)\n"
-        "Готово!\nОбработано: 1\nПропущено: 0\nОшибок: 1\n"
+        "\rОбработано: 1/2 (50%)\rОбработано: 2/2 (100%)\nГотово!\nОбработано: 1\nПропущено: 0\nОшибок: 1\n"
     )
 
 
-def test_cli_refuses_same_input_and_output_directory(
-    tmp_path: Path, capsys: pytest.CaptureFixture[str]
-) -> None:
+def test_cli_refuses_same_input_and_output_directory(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     with pytest.raises(SystemExit) as error:
         cli.main([str(tmp_path), "--preset", "lilac_pixel", "--output", str(tmp_path)])
 
@@ -158,9 +150,7 @@ def test_compare_continues_after_preset_error(
     assert "Failed to process preset broken" in captured.err
 
 
-def test_compare_refuses_to_overwrite_source(
-    tmp_path: Path, capsys: pytest.CaptureFixture[str]
-) -> None:
+def test_compare_refuses_to_overwrite_source(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     source = tmp_path / "00_original.jpg"
     _jpg(source)
     original = source.read_bytes()
