@@ -11,7 +11,9 @@ One photograph. A few parameters. An entirely different mood.
 [![Python](https://img.shields.io/badge/Python-3.13%2B-70538e)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-70538e)](LICENSE)
 
-<!-- Showcase: insert docs/images/preset-comparison.jpg here, generated with pix compare. -->
+<img src="docs/images/preset-comparison.jpg" width="1020" alt="PIX contact sheet showing the original street portrait and four presets: green member_card, grayscale readme_showcase, lilac_pixel and the larger blocks of lilac_chunky." />
+
+<sub>Source photograph supplied by the project maintainer for this README.</sub>
 
 </div>
 
@@ -42,7 +44,7 @@ poetry install
 poetry run pix photo.jpg --preset lilac_pixel --output result.jpg
 ```
 
-<!-- Example: insert docs/images/before-after.jpg here. -->
+<img src="docs/images/before-after.jpg" width="1020" alt="Left: a person in a yellow cardigan seated beside a brick wall and a dark shutter. Right: the same photograph rendered in five lilac tones with lilac_pixel." />
 
 ### Process a folder
 
